@@ -8,7 +8,7 @@ permissions:
 env:
   # SDK 1.17, on etcetc000/open-xy staging: the commit this release was built and
   # measured on. Development follows staging.
-  OPEN_XY_REF: fd55a50110286fc6959ec2edd788a62df550b70f
+  OPEN_XY_REF: e7097bbcaa525cb4422cd9380c1b9857d55a7843
 jobs:
   machine:
     runs-on: ubuntu-latest

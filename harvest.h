@@ -21,7 +21,7 @@
 // found by average magnitude difference, one candidate a step; (4) the best
 // are written to the start of the storage.
 #pragma once
-#include <opxy/sample_analysis.hpp>
+#include <opxy/sampling/Analysis.hpp>
 
 namespace braindance {
 namespace harvest {
@@ -383,7 +383,7 @@ inline opxy::PrepareStatus prepare_step(Preparation& job, opxy::u32 frames, opxy
         measure(job, frames ? frames : 1);
         cursor = job.frame;
         if (job.frame >= job.frames) { job.stage = 1; job.last_onset = 0; }
-        return opxy::prepare_running;
+        return opxy::PrepareStatus::prepare_running;
     case 1:
         hits(job);
         if (job.at >= job.hops) job.stage = 2;
@@ -399,10 +399,10 @@ inline opxy::PrepareStatus prepare_step(Preparation& job, opxy::u32 frames, opxy
     default:
         publish(job);
         cursor = job.frames;
-        return opxy::prepare_done;
+        return opxy::PrepareStatus::prepare_done;
     }
     cursor = job.frames > 0 ? job.frames - 1 : 0;   // the searches: nearly there
-    return opxy::prepare_running;
+    return opxy::PrepareStatus::prepare_running;
 }
 
 inline bool prepared(const Preparation& job, opxy::SampleAnalysis& out) {

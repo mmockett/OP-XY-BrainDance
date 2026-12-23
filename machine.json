@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sdk": "1.17",
+  "sdk": "^2.0",
   "kind": "sample",
   "description": "Glitch beats on the project's tempo, tuned to the keys you hold: the more keys, the more complex. Builds its kit from a sample, or plays its own synthesis.",
   "base": "sampler",

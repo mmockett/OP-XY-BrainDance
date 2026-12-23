@@ -61,7 +61,7 @@ void check() {
     }
 }
 
-void draw() { display(state, input, frame); check(); }
+void draw() { display(state, opxy::SampleScreenInput{input, false, {}, {}, {}}, frame); check(); }
 void set(const double* c) { for (u32 i = 0; i < 8; ++i) input.slots[i] = i32(c[i] * 2147483647.0); for (u32 i = 0; i < 4; ++i) input.parameters[i] = input.slots[i]; }
 u32 changed() {
     u32 n = 0;

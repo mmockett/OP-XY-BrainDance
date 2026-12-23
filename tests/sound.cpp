@@ -91,10 +91,10 @@ u32 pinned(u32 step, bool sampled, bool playing, u32 keys = 3, i32 ring = 70) {
         const u32 words = braindance::analysis_words(view);
         preparation = braindance::Preparation();
         if (!words || words > 4096 || !braindance::prepare_begin(preparation, view, storage, words)) return 0;
-        PrepareStatus status = prepare_running;
+        PrepareStatus status = PrepareStatus::prepare_running;
         u32 cursor = 0;
-        for (u32 pass = 0; pass < 100000 && status == prepare_running; ++pass) status = braindance::prepare_step(preparation, 1024, cursor);
-        if (status != prepare_done || !braindance::prepared(preparation, analysis)) return 0;
+        for (u32 pass = 0; pass < 100000 && status == PrepareStatus::prepare_running; ++pass) status = braindance::prepare_step(preparation, 1024, cursor);
+        if (status != PrepareStatus::prepare_done || !braindance::prepared(preparation, analysis)) return 0;
     }
     static braindance::Voice voices[3];
     static const u32 increments[3] = {12740059u, 19088743u, 25480118u};   // C3, G3, C4

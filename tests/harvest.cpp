@@ -79,8 +79,8 @@ bool analyse(const opxy::SampleView& view, std::vector<u32>& storage, opxy::Samp
         status = braindance::prepare_step(job, 4096, cursor);
         if (job.stage == 0 && cursor - before > 4096) fail("a step read more frames than it was given");
         if (++steps > 100000) { fail("the analysis never finished"); return false; }
-    } while (status == opxy::prepare_running);
-    if (status != opxy::prepare_done) { fail("the analysis failed"); return false; }
+    } while (status == opxy::PrepareStatus::prepare_running);
+    if (status != opxy::PrepareStatus::prepare_done) { fail("the analysis failed"); return false; }
     if (!braindance::prepared(job, result)) { fail("prepared refused a finished analysis"); return false; }
     if (result.words != storage.data() || result.word_count > words) fail("the result is outside its storage");
     return true;

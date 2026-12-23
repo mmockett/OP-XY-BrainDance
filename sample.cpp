@@ -14,8 +14,8 @@
 // change the sound.
 #include "core.h"
 #include "harvest.h"
-#include <opxy/q15.hpp>
-#include <opxy/q31.hpp>
+#include <opxy/math/Q15.hpp>
+#include <opxy/math/Q31.hpp>
 
 namespace braindance {
 namespace engine {

@@ -141,7 +141,7 @@ void place_waveform(F& frame, u32 line, const ::opxy::draw::SampleOverview& o, c
     sample_trim(o, frames, begin, end);
     const u32 want = sample_mix(sample_mix(sample_mix(sample_mix(o.generation, o.loaded), u32(gain + 30)), begin), end) | 1;
     if (key == want) return;
-    d::place(frame, line, s.x0 + s.width / 2, s.y, d::unit, s.line, d::fill_and_stroke);
+    d::place(frame, line, s.x0 + s.width / 2, s.y, d::unit, s.line, d::Paint::fill_and_stroke);
     // 2^(gain / 10), Q10: whole doublings, and the rest of one linearly (near enough to see).
     const i32 g = gain + 30, louder = (128 << (g / 10)) * (10 + g % 10) / 10;   // 128 at -30 .. 4096 at +20
     i32 loudest = 1;
@@ -161,7 +161,7 @@ void place_waveform(F& frame, u32 line, const ::opxy::draw::SampleOverview& o, c
         const d::Node& n = frame.nodes[node];
         i32 x = d::hidden_x * d::unit, y = d::hidden_y * d::unit, at = d::unit;
         u32 shade = 0;
-        d::Paint paint = d::keep;
+        d::Paint paint = d::Paint::keep;
         if (scale >= d::unit / 32) {
             // Its middle within the trim: lit.
             const u32 middle = frames / sample_columns * b + frames / sample_columns / 2;
@@ -169,9 +169,9 @@ void place_waveform(F& frame, u32 line, const ::opxy::draw::SampleOverview& o, c
             y = (top + bottom) / 2;
             at = scale;
             shade = middle >= begin && middle < end ? s.lit : s.dim;
-            paint = d::fill_and_stroke;
+            paint = d::Paint::fill_and_stroke;
         }
-        if (n.x == x && n.y == y && n.scale == at && n.cos == d::unit && n.sin == 0 && (paint == d::keep || (n.shade == shade && n.paint == paint)))
+        if (n.x == x && n.y == y && n.scale == at && n.cos == d::unit && n.sin == 0 && (paint == d::Paint::keep || (n.shade == shade && n.paint == paint)))
             continue;
         if (!snap) {
             if (!budget) { done = false; continue; }
@@ -189,8 +189,8 @@ void place_trim_marks(F& frame, u32 first, const ::opxy::draw::SampleOverview& o
     namespace d = ::opxy::draw;
     u32 frames, begin, end;
     sample_trim(o, frames, begin, end);
-    d::place(frame, first, s.x0 + sample_along(s.width, begin, frames), s.y, d::unit, shade, d::fill_and_stroke);
-    d::place(frame, first + 1, s.x0 + sample_along(s.width, end, frames), s.y, d::unit, shade, d::fill_and_stroke);
+    d::place(frame, first, s.x0 + sample_along(s.width, begin, frames), s.y, d::unit, shade, d::Paint::fill_and_stroke);
+    d::place(frame, first + 1, s.x0 + sample_along(s.width, end, frames), s.y, d::unit, shade, d::Paint::fill_and_stroke);
 }
 
 // How far the overlay's words and key move down (Q10 px; up when negative)
@@ -206,10 +206,10 @@ template <class F>
 void place_shift_overlay(F& frame, u32 cover, u32 icon, u32 text_slot, const SampleSlot& s, bool shown) {
     namespace d = ::opxy::draw;
     const i32 dy = sample_overlay_shift(s);
-    if (shown) d::place(frame, cover, 0, 0, d::unit, 0, d::keep);
+    if (shown) d::place(frame, cover, 0, 0, d::unit, 0, d::Paint::keep);
     else d::hide(frame, cover);
     for (u32 k = 0; k < sample_overlay_icon_nodes; ++k) {
-        if (shown) d::place(frame, icon + k, sample_overlay_icon_x * d::unit, sample_overlay_icon_y * d::unit + dy, d::unit, 0, d::keep);
+        if (shown) d::place(frame, icon + k, sample_overlay_icon_x * d::unit, sample_overlay_icon_y * d::unit + dy, d::unit, 0, d::Paint::keep);
         else d::hide(frame, icon + k);
     }
     const i32 off_x = d::hidden_x * d::unit, off_y = d::hidden_y * d::unit;

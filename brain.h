@@ -3,7 +3,7 @@
 // from each cluster (hundredths of a unit). Links, in the order they appear as the playing gets
 // denser: their ends, authored length (Q2 px) and their middle's distance from each cluster.
 #pragma once
-#include <opxy/types.hpp>
+#include <opxy/core/Types.hpp>
 
 namespace braindance { namespace brain {
 const opxy::u32 points = 270, links = 180;

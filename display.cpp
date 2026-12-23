@@ -14,7 +14,7 @@
 // snaps it or shifts it sideways. The OP-XY redraws all of it comfortably:
 // about 450 thin lines and small dots changing every frame, on the device.
 #include "display.h"
-#include <opxy/sample_overview.hpp>
+#include <opxy/sampling/SampleOverview.hpp>
 
 // The sample's Shift overlay, shared with Grains, Ghost and Recur (sample_view.h says how to include it).
 namespace braindance { namespace sample_view {
@@ -47,11 +47,11 @@ inline u32 hash(u32 x) {
 }
 inline i32 q15(i32 control) { return control < 0 ? 0 : control >> 16; }
 // The first encoder's step, 0..59: the algorithm (its tens) and the variant (its units).
-inline u32 step_of(const Input& input) {
-    const u32 a = (static_cast<u32>(q15(input.slots[0])) * 60u) >> 15;
+inline u32 step_of(const opxy::SampleScreenInput& input) {
+    const u32 a = (static_cast<u32>(q15(input.slots()[0])) * 60u) >> 15;
     return a > 59 ? 59 : a;
 }
-inline u32 algorithm(const Input& input) { return step_of(input) / 10; }
+inline u32 algorithm(const opxy::SampleScreenInput& input) { return step_of(input) / 10; }
 inline u32 isqrt(u32 v) {
     u32 r = 0, bit = 1u << 30;
     while (bit > v) bit >>= 2;
@@ -92,12 +92,12 @@ inline void seconds(char* value, u32 frames, u32 rate) {
     else put(out, hundredths / 100);
     append(value, "s");
 }
-inline void shift_row(const Input& input, const opxy::u8 (&pages)[2][4], const SampleOverview& o, const char* (&titles)[8],
+inline void shift_row(const opxy::SampleScreenInput& input, const opxy::u8 (&pages)[2][4], const SampleOverview& o, const char* (&titles)[8],
                       char (&values)[8][header_capacity]) {
-    if (!input.shift) return;
+    if (!input.isShiftHeld()) return;
     u32 page = 0;   // as page_header finds it
     for (u32 col = 0; col < 4; ++col)
-        if (pages[1][col] != pages[0][col] && input.shown[col] == pages[1][col]) page = 1;
+        if (pages[1][col] != pages[0][col] && input.shown(col) == pages[1][col]) page = 1;
     const bool known = o.assigned && o.loaded && o.frames && o.rate;
     const u32 end = o.end && o.end <= o.frames ? o.end : o.frames, begin = o.begin < end ? o.begin : 0;
     const u32 marks[4] = {begin, end - begin, 0, end};
@@ -123,7 +123,7 @@ inline void display_reset(DisplayState& state) {
     for (u32 c = 0; c < 4; ++c) { state.age[c] = 4096; state.due[c] = static_cast<i32>(c) * 16384; }
 }
 
-inline void display(DisplayState& state, const Input& input, Frame& frame) {
+inline void display(DisplayState& state, const opxy::SampleScreenInput& input, Frame& frame) {
     // ---- the header: both pages, the algorithm by name
     const SampleOverview& overview = *opxy_sample_overview();
     const char* titles[8] = {"algo", "dense", "chaos", "glitch", "tone", "color", "ring", "crush"};
@@ -138,19 +138,19 @@ inline void display(DisplayState& state, const Input& input, Frame& frame) {
             values[0][at + 1] = '\0';
         }
     }
-    for (u32 i = 1; i < 8; ++i) header_amount(values[i], header_capacity, input.slots[i]);
+    for (u32 i = 1; i < 8; ++i) header_amount(values[i], header_capacity, input.slots()[i]);
     const opxy::u8 pages[2][4] = {{0, 1, 2, 3}, {4, 5, 6, 7}};
     shift_row(input, pages, overview, titles, values);
     page_header(state.header, input, frame, titles, values, brain::first_header, pages);
 
     state.notes.update(input);
-    const u32 held = input.held_notes <= 128 ? input.held_notes : 0;
+    const u32 held = input.heldNotes().valueOr(opxy::draw::notes_unavailable) <= 128 ? input.heldNotes().valueOr(opxy::draw::notes_unavailable) : 0;
     const u32 keys = held > 4 ? 4 : held;
-    const bool still = input.reduced_motion != 0;
-    const i32 dt = clamp(input.elapsed, 0, 102);                       // Q10 s, at most 0.1 s
+    const bool still = input.reducedMotion() != 0;
+    const i32 dt = clamp(input.elapsed(), 0, 102);                       // Q10 s, at most 0.1 s
     const u32 algo = algorithm(input);
-    const i32 dense = q15(input.slots[1]), chaos = q15(input.slots[2]), glitch = q15(input.slots[3]);
-    const i32 tone = q15(input.slots[4]), color = q15(input.slots[5]), ring = q15(input.slots[6]), crush = q15(input.slots[7]);
+    const i32 dense = q15(input.slots()[1]), chaos = q15(input.slots()[2]), glitch = q15(input.slots()[3]);
+    const i32 tone = q15(input.slots()[4]), color = q15(input.slots()[5]), ring = q15(input.slots()[6]), crush = q15(input.slots()[7]);
     ++state.frames;
 
     // ---- the turn: still at rest; turning while keys are held, faster with keys and chaos, easing in and out.
@@ -241,7 +241,7 @@ inline void display(DisplayState& state, const Input& input, Frame& frame) {
             }
         }
         const i32 scale = clamp(dot * (800 + near * 4) / 1024, 300, 2048);
-        place(frame, node, px * (unit >> 4), py * (unit >> 4), scale, shade, fill_and_stroke);
+        place(frame, node, px * (unit >> 4), py * (unit >> 4), scale, shade, opxy::draw::Paint::fill_and_stroke);
     }
 
     // ---- the links: more of them the denser the playing (dense, and each key held), in brain.h's order
@@ -277,18 +277,18 @@ inline void display(DisplayState& state, const Input& input, Frame& frame) {
         if (root > 0) { along.cos = ex * unit / static_cast<i32>(root); along.sin = ey * unit / static_cast<i32>(root); }
         // authored a little longer than its full length (Q2 px): shortened as it turns away, never to nothing
         const i32 scale = clamp(length * 256 / static_cast<i32>(brain::link_length[e]), 154, 2048);
-        place(frame, node, state.px[a] * (unit >> 4), state.py[a] * (unit >> 4), scale, shade, fill_and_stroke);
+        place(frame, node, state.px[a] * (unit >> 4), state.py[a] * (unit >> 4), scale, shade, opxy::draw::Paint::fill_and_stroke);
         opxy::draw::turn(frame, node, along);
     }
 
     // ---- the sample: with none, the hint in the corner says how to load one (its cover
     // waits off screen); with one, the cover hides the hint, and holding Shift dims the
     // brain and says how to swap it. The overlay is centred between the header and the screen's foot.
-    if (overview.assigned) place(frame, brain::hint_cover, 0, 0, unit, 0, fill_and_stroke);
+    if (overview.assigned) place(frame, brain::hint_cover, 0, 0, unit, 0, opxy::draw::Paint::fill_and_stroke);
     else hide(frame, brain::hint_cover);
     const sample_view::SampleSlot foot = {0, 480 * unit, 220 * unit, 0, 0, 0, 0};
     sample_view::place_shift_overlay(frame, brain::overlay_cover, brain::overlay_icon, brain::overlay_text, foot,
-                                     input.shift != 0 && overview.assigned != 0);
+                                     input.isShiftHeld() != 0 && overview.assigned != 0);
     state.fresh = 0;
 }
 }

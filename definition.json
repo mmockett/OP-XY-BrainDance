@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "id": "braindance",
   "name": "Brain Dance",
   "parameters": [
@@ -10,69 +10,251 @@
       "mapping": {
         "kind": "enum",
         "labels": [
-          "lanes",
-          "lane1",
-          "lane2",
-          "lane3",
-          "lane4",
-          "lane5",
-          "lane6",
-          "lane7",
-          "lane8",
-          "lane9",
-          "break",
-          "brk1",
-          "brk2",
-          "brk3",
-          "brk4",
-          "brk5",
-          "brk6",
-          "brk7",
-          "brk8",
-          "brk9",
-          "data",
-          "data1",
-          "data2",
-          "data3",
-          "data4",
-          "data5",
-          "data6",
-          "data7",
-          "data8",
-          "data9",
-          "eucl",
-          "eucl1",
-          "eucl2",
-          "eucl3",
-          "eucl4",
-          "eucl5",
-          "eucl6",
-          "eucl7",
-          "eucl8",
-          "eucl9",
-          "pulse",
-          "puls1",
-          "puls2",
-          "puls3",
-          "puls4",
-          "puls5",
-          "puls6",
-          "puls7",
-          "puls8",
-          "puls9",
-          "shred",
-          "shrd1",
-          "shrd2",
-          "shrd3",
-          "shrd4",
-          "shrd5",
-          "shrd6",
-          "shrd7",
-          "shrd8",
-          "shrd9"
+          {
+            "id": "lanes",
+            "label": "lanes"
+          },
+          {
+            "id": "lane1",
+            "label": "lane1"
+          },
+          {
+            "id": "lane2",
+            "label": "lane2"
+          },
+          {
+            "id": "lane3",
+            "label": "lane3"
+          },
+          {
+            "id": "lane4",
+            "label": "lane4"
+          },
+          {
+            "id": "lane5",
+            "label": "lane5"
+          },
+          {
+            "id": "lane6",
+            "label": "lane6"
+          },
+          {
+            "id": "lane7",
+            "label": "lane7"
+          },
+          {
+            "id": "lane8",
+            "label": "lane8"
+          },
+          {
+            "id": "lane9",
+            "label": "lane9"
+          },
+          {
+            "id": "break",
+            "label": "break"
+          },
+          {
+            "id": "brk1",
+            "label": "brk1"
+          },
+          {
+            "id": "brk2",
+            "label": "brk2"
+          },
+          {
+            "id": "brk3",
+            "label": "brk3"
+          },
+          {
+            "id": "brk4",
+            "label": "brk4"
+          },
+          {
+            "id": "brk5",
+            "label": "brk5"
+          },
+          {
+            "id": "brk6",
+            "label": "brk6"
+          },
+          {
+            "id": "brk7",
+            "label": "brk7"
+          },
+          {
+            "id": "brk8",
+            "label": "brk8"
+          },
+          {
+            "id": "brk9",
+            "label": "brk9"
+          },
+          {
+            "id": "data",
+            "label": "data"
+          },
+          {
+            "id": "data1",
+            "label": "data1"
+          },
+          {
+            "id": "data2",
+            "label": "data2"
+          },
+          {
+            "id": "data3",
+            "label": "data3"
+          },
+          {
+            "id": "data4",
+            "label": "data4"
+          },
+          {
+            "id": "data5",
+            "label": "data5"
+          },
+          {
+            "id": "data6",
+            "label": "data6"
+          },
+          {
+            "id": "data7",
+            "label": "data7"
+          },
+          {
+            "id": "data8",
+            "label": "data8"
+          },
+          {
+            "id": "data9",
+            "label": "data9"
+          },
+          {
+            "id": "eucl",
+            "label": "eucl"
+          },
+          {
+            "id": "eucl1",
+            "label": "eucl1"
+          },
+          {
+            "id": "eucl2",
+            "label": "eucl2"
+          },
+          {
+            "id": "eucl3",
+            "label": "eucl3"
+          },
+          {
+            "id": "eucl4",
+            "label": "eucl4"
+          },
+          {
+            "id": "eucl5",
+            "label": "eucl5"
+          },
+          {
+            "id": "eucl6",
+            "label": "eucl6"
+          },
+          {
+            "id": "eucl7",
+            "label": "eucl7"
+          },
+          {
+            "id": "eucl8",
+            "label": "eucl8"
+          },
+          {
+            "id": "eucl9",
+            "label": "eucl9"
+          },
+          {
+            "id": "pulse",
+            "label": "pulse"
+          },
+          {
+            "id": "puls1",
+            "label": "puls1"
+          },
+          {
+            "id": "puls2",
+            "label": "puls2"
+          },
+          {
+            "id": "puls3",
+            "label": "puls3"
+          },
+          {
+            "id": "puls4",
+            "label": "puls4"
+          },
+          {
+            "id": "puls5",
+            "label": "puls5"
+          },
+          {
+            "id": "puls6",
+            "label": "puls6"
+          },
+          {
+            "id": "puls7",
+            "label": "puls7"
+          },
+          {
+            "id": "puls8",
+            "label": "puls8"
+          },
+          {
+            "id": "puls9",
+            "label": "puls9"
+          },
+          {
+            "id": "shred",
+            "label": "shred"
+          },
+          {
+            "id": "shrd1",
+            "label": "shrd1"
+          },
+          {
+            "id": "shrd2",
+            "label": "shrd2"
+          },
+          {
+            "id": "shrd3",
+            "label": "shrd3"
+          },
+          {
+            "id": "shrd4",
+            "label": "shrd4"
+          },
+          {
+            "id": "shrd5",
+            "label": "shrd5"
+          },
+          {
+            "id": "shrd6",
+            "label": "shrd6"
+          },
+          {
+            "id": "shrd7",
+            "label": "shrd7"
+          },
+          {
+            "id": "shrd8",
+            "label": "shrd8"
+          },
+          {
+            "id": "shrd9",
+            "label": "shrd9"
+          }
         ]
       },
-      "display": "enum"
+      "slot": 0,
+      "unit": "none",
+      "caption": "enumLabel"
     },
     {
       "id": "dense",
@@ -83,7 +265,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 1,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "chaos",
@@ -94,7 +278,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 2,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "glitch",
@@ -105,7 +291,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 3,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "tone",
@@ -116,7 +304,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 4,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "color",
@@ -127,7 +317,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 5,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "ring",
@@ -138,7 +330,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 6,
+      "unit": "none",
+      "caption": "stock00to99"
     },
     {
       "id": "crush",
@@ -149,7 +343,9 @@
         "minimum": 0,
         "maximum": 1
       },
-      "display": "percent"
+      "slot": 7,
+      "unit": "none",
+      "caption": "stock00to99"
     }
   ],
   "presets": {
@@ -333,5 +529,111 @@
       "texts": 18,
       "palette": 16
     }
+  },
+  "savedOrder": {
+    "parameters": [
+      [
+        "algo",
+        false,
+        [
+          "lanes",
+          "lane1",
+          "lane2",
+          "lane3",
+          "lane4",
+          "lane5",
+          "lane6",
+          "lane7",
+          "lane8",
+          "lane9",
+          "break",
+          "brk1",
+          "brk2",
+          "brk3",
+          "brk4",
+          "brk5",
+          "brk6",
+          "brk7",
+          "brk8",
+          "brk9",
+          "data",
+          "data1",
+          "data2",
+          "data3",
+          "data4",
+          "data5",
+          "data6",
+          "data7",
+          "data8",
+          "data9",
+          "eucl",
+          "eucl1",
+          "eucl2",
+          "eucl3",
+          "eucl4",
+          "eucl5",
+          "eucl6",
+          "eucl7",
+          "eucl8",
+          "eucl9",
+          "pulse",
+          "puls1",
+          "puls2",
+          "puls3",
+          "puls4",
+          "puls5",
+          "puls6",
+          "puls7",
+          "puls8",
+          "puls9",
+          "shred",
+          "shrd1",
+          "shrd2",
+          "shrd3",
+          "shrd4",
+          "shrd5",
+          "shrd6",
+          "shrd7",
+          "shrd8",
+          "shrd9"
+        ]
+      ],
+      [
+        "dense",
+        false,
+        []
+      ],
+      [
+        "chaos",
+        false,
+        []
+      ],
+      [
+        "glitch",
+        false,
+        []
+      ],
+      [
+        "tone",
+        false,
+        []
+      ],
+      [
+        "color",
+        false,
+        []
+      ],
+      [
+        "ring",
+        false,
+        []
+      ],
+      [
+        "crush",
+        false,
+        []
+      ]
+    ],
+    "shift": []
   }
 }

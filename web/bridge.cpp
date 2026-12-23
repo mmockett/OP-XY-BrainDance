@@ -85,8 +85,8 @@ i32 bd_load(u32 frames, u32 rate, u32 channels) {
     if (!braindance::prepare_begin(preparation, view, harvest_words, words)) return -1;
     u32 cursor = 0;
     opxy::PrepareStatus status;
-    while ((status = braindance::prepare_step(preparation, 4096, cursor)) == opxy::prepare_running) {}
-    if (status != opxy::prepare_done || !braindance::prepared(preparation, harvested)) return -1;
+    while ((status = braindance::prepare_step(preparation, 4096, cursor)) == opxy::PrepareStatus::prepare_running) {}
+    if (status != opxy::PrepareStatus::prepare_done || !braindance::prepared(preparation, harvested)) return -1;
     have_sample = true;
     return static_cast<i32>(braindance::harvest::count_of(harvest_words));
 }
